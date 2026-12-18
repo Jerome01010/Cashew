@@ -2,11 +2,14 @@
 
 Status: `todo` / `doing` / `done`. Order matters: later items depend on earlier ones.
 
-## Phase 0: Setup (`todo`)
-- [ ] Export a backup from the original app and keep that file untouched
-- [ ] Change `applicationId` (`budget/android/app/build.gradle`) and display name so the fork installs beside the original
-- [ ] Build and run the unmodified fork on a phone
-- [ ] Later: own Google Cloud / OAuth project for Drive sync (sign-in is tied to the original app's project and signing key)
+## Phase 0: Setup (`doing`)
+- [ ] Export a backup from the original app and keep that file untouched (user)
+- [x] Change `applicationId` to `com.budget.tracker_app.fork` and display name to "Cashew Fork"
+- [x] Project-local toolchain: Flutter 3.19.6 in `.tools/`, `scripts/env.sh` and `env.ps1`
+- [x] `flutter pub get` succeeds with the unchanged `pubspec.lock`
+- [ ] Debug APK builds (first Gradle build was still running when this was written)
+- [ ] Run the fork on a phone and import the backup
+- [ ] Later: own Google Cloud / OAuth project for Drive sync (sign-in is tied to the original app's project and signing key), own release keystore
 - Web folder is out of scope
 
 ## Phase 1: Semi-monthly recurrence + payday adjustment (`todo`)
@@ -30,6 +33,9 @@ Spec: [03](features/03-pay-template.md)
 Spec: [04](features/04-credit-card-accounts.md)
 - [ ] Account type, credit limit, statement day columns
 - [ ] Later: amount owed vs. limit; payments as transfers
+
+## Phase 4: Toolchain upgrade (`todo`, after Phases 1-3 are tagged)
+Move off Flutter 3.19.6 in steps (for example 3.24, then 3.35, then current) on its own branch, each step tested on a backup copy. Needs newer `intl` and `easy_localization`, Gradle 8+, a newer Android Gradle plugin and Kotlin, and the new Gradle plugin format. If upstream modernises first, merge that instead.
 
 ## Ideas, not scheduled
 - Pay template import from payslip (explicitly out of scope for now)

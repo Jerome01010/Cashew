@@ -1,2 +1,5 @@
 # Miscellaneous
 /.vscode/
+
+# Local toolchain (Flutter SDK, pub cache)
+/.tools/

@@ -10,6 +10,11 @@ Personal fork of Cashew (upstream `jameskokoska/Cashew`) adding semi-monthly pay
 - Do not push, tag or commit unless asked. Tag format is in `docs/VERSIONING.md`.
 - `credit` and `debt` special types mean money lent or borrowed; they are not credit cards.
 
+## Toolchain
+- Flutter 3.19.6 is project-local in `.tools/` (gitignored). Before any flutter/dart command: `source scripts/env.sh` (Git Bash) or `. .\scripts\env.ps1` (PowerShell). Do not use the global Flutter (3.50, cannot resolve dependencies).
+- Build debug APKs only; there is no release keystore yet. First builds are very slow, so run them in the background.
+- Details: `docs/DEVELOPMENT.md`.
+
 ## Habits
 - Update `docs/CHANGELOG.md` (`[Unreleased]`) for user-visible changes and `docs/DECISIONS.md` when a choice is made.
 - Put new logic in new files where possible (fewer upstream merge conflicts); touch `tables.dart` and `functions.dart` minimally.
